@@ -1,30 +1,153 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A simple progressive timer">
-  <title>Progressive Timer</title>
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <script defer src="./assets/js/main.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101211">
+    <meta name="description" content="Minimalist progressive timer">
+    
+    <title>Tempo — Stopwatch</title>
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script defer src="./assets/js/main.js"></script>
 </head>
+
 <body>
-  <main class="principal" data-state="ready">
-    <header>
-      <h1>Progressive Timer</h1>
-      <p class="status" role="status">Ready</p>
-    </header>
-    <div class="dial">
-      <div class="display">
-        <p class="relogio" role="timer" aria-label="Elapsed time">00:00:00</p>
-        <p class="units" aria-hidden="true">HRS : MIN : SEC</p>
-      </div>
-    </div>
-    <div class="botoes">
-      <button class="iniciar" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg>Start</button>
-      <button class="pausar" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>Pause</button>
-      <button class="zerar" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>Reset</button>
-    </div>
-  </main>
+
+    <main class="tempo" data-state="ready">
+
+        <header class="top">
+
+            <div class="brand">
+
+                <div class="mark">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.6"
+                         stroke-linecap="round">
+                        <circle cx="12" cy="13" r="8"/>
+                        <path d="M12 9v4l3 2M9 2h6M12 2v3M18 5l2 2"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h1>Tempo<span>.</span></h1>
+                    <small>Progressive timer</small>
+                </div>
+
+            </div>
+
+            <div class="status" role="status">Ready</div>
+
+        </header>
+
+        <section class="dial" aria-label="Stopwatch">
+
+            <svg viewBox="0 0 440 440" aria-hidden="true">
+
+                <circle cx="220" cy="220" r="211"
+                        fill="none" stroke="#353e30"/>
+
+                <circle cx="220" cy="220" r="204"
+                        fill="none" stroke="#11150f"
+                        stroke-width="3"/>
+
+                <circle cx="220" cy="220" r="192"
+                        fill="none" stroke="#3c4735"/>
+
+                <g id="ticks"></g>
+
+                <circle cx="220" cy="220" r="177"
+                        fill="none" stroke="#3c4735"
+                        stroke-width="2"/>
+
+                <circle class="arc"
+                        cx="220" cy="220" r="177"
+                        fill="none"
+                        stroke-width="3.5"
+                        stroke-linecap="round"
+                        pathLength="60"
+                        stroke-dasharray="0 60"
+                        transform="rotate(-90 220 220)"/>
+
+                <circle class="needle"
+                        cx="220" cy="43" r="4"/>
+
+            </svg>
+
+            <div class="readout">
+
+                <div class="eyebrow">Elapsed time</div>
+
+                <div class="digits" role="timer">
+
+                    <span id="h">00</span>
+                    <span class="colon">:</span>
+                    <span id="m">00</span>
+                    <span class="colon">:</span>
+                    <span id="s">00</span>
+
+                </div>
+
+                <div class="units" aria-hidden="true">
+                    <span>HRS</span>
+                    <span>MIN</span>
+                    <span>SEC</span>
+                </div>
+
+                <div class="fraction" aria-hidden="true">.00</div>
+
+            </div>
+
+        </section>
+
+        <div class="controls">
+
+            <button type="button" id="start" class="primary">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="m8 5 12 7-12 7Z"
+                          fill="currentColor" stroke="none"/>
+                </svg>
+
+                <span>Start</span>
+
+            </button>
+
+            <button type="button" id="pause" class="pause" disabled>
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 5v14M15 5v14" stroke-width="2.5"/>
+                </svg>
+
+                Pause
+
+            </button>
+
+            <button type="button" id="reset" disabled>
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/>
+                </svg>
+
+                Reset
+
+            </button>
+
+        </div>
+
+        <footer class="foot">
+
+            <span class="shortcuts">
+                <kbd>Space</kbd> Start / pause
+                <kbd>R</kbd> Reset
+            </span>
+
+            <span class="mode">STOPWATCH</span>
+
+        </footer>
+
+    </main>
+
 </body>
 </html>
