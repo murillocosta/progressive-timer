@@ -1,28 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Progressive Timer</title>
-    <meta name="description" content="Progressive timer">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="icon" type="image/x-icon" href="./assets/img/favicon.ico">
-    <script defer src="./assets/js/main.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple progressive timer">
+  <title>Progressive Timer</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script defer src="./assets/js/main.js"></script>
 </head>
 <body>
-    <h1>Progressive Timer:</h1>
-    <section class="principal">
-        <p class="relogio">00:00:00</p>
-        
-            <div class="botoes">
-                <button class="iniciar">Start</button>
-                <button class="pausar">Pause</button>
-                <button class="zerar">Reset</button>
-            </div>
-    </section>
-
-
-    
+  <main class="principal" data-state="ready">
+    <header>
+      <h1>Progressive Timer</h1>
+      <p class="status" role="status">Ready</p>
+    </header>
+    <div class="dial">
+      <div class="display">
+        <p class="relogio" role="timer" aria-label="Elapsed time">00:00:00</p>
+        <p class="units" aria-hidden="true">HRS : MIN : SEC</p>
+      </div>
+    </div>
+    <div class="botoes">
+      <button class="iniciar" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 12 7-12 7Z" fill="currentColor" stroke="none"/></svg>Start</button>
+      <button class="pausar" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>Pause</button>
+      <button class="zerar" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>Reset</button>
+    </div>
+  </main>
 </body>
 </html>
