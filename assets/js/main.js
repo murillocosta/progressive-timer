@@ -1,49 +1,61 @@
-
-function relogio() {
-function criaHoraEmSegundos(segundos) {
-    const data = new Date(segundos * 1000);
-    return data.toLocaleTimeString('pt-BR', {
-        hour12: false,
-        timeZone: 'GMT'
-    })
-}
-
-
-
+const painel = document.querySelector('.principal');
 const relogio = document.querySelector('.relogio');
+const dial = document.querySelector('.dial');
+const indicador = document.querySelector('.status');
 const iniciar = document.querySelector('.iniciar');
 const pausar = document.querySelector('.pausar');
 const zerar = document.querySelector('.zerar');
-let segundos = 0;
+
+let acumulado = 0;
+let inicio = null;
 let timer;
 
-function iniciaRelogio() {
-    timer = setInterval(function () {
-        segundos++;
-        relogio.innerHTML = criaHoraEmSegundos(segundos)
-    }, 1000);
+function formatarTempo(total) {
+  return [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60]
+    .map(valor => String(valor).padStart(2, '0')).join(':');
 }
 
+function atualizar() {
+  const decorrido = inicio === null ? 0 : performance.now() - inicio;
+  const segundos = Math.floor((acumulado + decorrido) / 1000);
+  const texto = formatarTempo(segundos);
+  if (relogio.textContent === texto) return;
+  relogio.textContent = texto;
+  dial.style.setProperty('--progress', `${(segundos % 60) * 6}deg`);
+}
 
-document.addEventListener('click', function (evento) {
-    const elemento = evento.target;
+function estado(valor, texto) {
+  painel.dataset.state = valor;
+  indicador.textContent = texto;
+  iniciar.disabled = valor === 'running';
+  pausar.disabled = valor !== 'running';
+  zerar.disabled = valor === 'ready';
+}
 
-    if (elemento.classList.contains('zerar')) {
-        clearInterval(timer);
-        relogio.classList.remove('pausado');
-        relogio.innerHTML = '00:00:00';
-        segundos = 0;
-    }
-    if (elemento.classList.contains('pausar')) {
-        clearInterval(timer);
-        relogio.classList.add('pausado');
-    }
-    if (elemento.classList.contains('iniciar')) {
-        relogio.classList.remove('pausado');
-        clearInterval(timer);
-        iniciaRelogio();
-    }
+function parar() {
+  clearInterval(timer);
+  inicio = null;
+}
+
+iniciar.addEventListener('click', () => {
+  if (inicio !== null) return;
+  inicio = performance.now();
+  estado('running', 'Running');
+  timer = setInterval(atualizar, 100);
+  atualizar();
 });
-};
 
-relogio();
+pausar.addEventListener('click', () => {
+  if (inicio === null) return;
+  acumulado += performance.now() - inicio;
+  parar();
+  estado('paused', 'Paused');
+  atualizar();
+});
+
+zerar.addEventListener('click', () => {
+  parar();
+  acumulado = 0;
+  estado('ready', 'Ready');
+  atualizar();
+});
